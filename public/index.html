@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Mundo 3D</title>
+<meta name="description" content="Mapa 3D navegable en vuelo libre.">
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<!-- Pantalla de carga -->
+<div id="loader">
+  <div class="loader-box">
+    <h1>Mundo 3D</h1>
+    <div class="bar"><div id="loader-bar"></div></div>
+    <p id="loader-text">Cargando…</p>
+  </div>
+</div>
+
+<!-- Pantalla de inicio -->
+<div id="start" class="hidden">
+  <div class="start-box">
+    <h1>Mundo 3D</h1>
+    <p class="sub">Vuelo libre sin colisiones</p>
+    <div class="keys desktop-only">
+      <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> moverse</div>
+      <div><kbd>Ratón</kbd> mirar</div>
+      <div><kbd>Espacio</kbd>/<kbd>E</kbd> subir · <kbd>Ctrl</kbd>/<kbd>Q</kbd> bajar</div>
+      <div><kbd>Shift</kbd> turbo · <kbd>Alt</kbd> lento · <kbd>Rueda</kbd> velocidad</div>
+      <div><kbd>M</kbd> mapa · <kbd>L</kbd> lugares · <kbd>N</kbd> nombres · <kbd>H</kbd> ayuda</div>
+      <div><kbd>Esc</kbd> soltar el ratón</div>
+    </div>
+    <div class="keys touch-only">
+      <div>Joystick izquierdo: moverse</div>
+      <div>Arrastra a la derecha: mirar</div>
+      <div>Botones ▲ ▼: subir y bajar</div>
+    </div>
+    <button id="start-btn">Entrar al mundo</button>
+  </div>
+</div>
+
+<!-- HUD -->
+<div id="hud" class="hidden">
+  <div id="region-banner"><span id="region-name"></span></div>
+  <div id="stats"><span id="alt"></span> · <span id="spd"></span></div>
+  <div id="toolbar">
+    <button id="btn-places" title="Lugares (L)">Lugares</button>
+    <button id="btn-overview" title="Vista general (V)">Vista general</button>
+    <button id="btn-labels" title="Nombres (N)" class="on">Nombres</button>
+    <button id="btn-settings" title="Ajustes">Ajustes</button>
+    <button id="btn-help" title="Ayuda (H)">?</button>
+  </div>
+  <div id="minimap-wrap">
+    <canvas id="minimap" width="300" height="225"></canvas>
+  </div>
+  <div id="labels"></div>
+  <div id="crosshair"></div>
+  <div id="hint" class="desktop-only">Haz clic para controlar la cámara</div>
+
+  <div id="places" class="panel hidden">
+    <div class="panel-head">Lugares <button class="close" data-close="places">×</button></div>
+    <div id="places-list"></div>
+  </div>
+
+  <div id="settings" class="panel hidden">
+    <div class="panel-head">Ajustes <button class="close" data-close="settings">×</button></div>
+    <label>Calidad
+      <select id="set-quality">
+        <option value="low">Baja</option>
+        <option value="medium">Media</option>
+        <option value="high">Alta</option>
+      </select>
+    </label>
+    <label>Velocidad de vuelo <input id="set-speed" type="range" min="10" max="600" step="5"></label>
+    <label>Sensibilidad del ratón <input id="set-sens" type="range" min="0.3" max="3" step="0.1"></label>
+    <label><input id="set-invert" type="checkbox"> Invertir eje vertical</label>
+    <label>Hora del día <input id="set-time" type="range" min="0" max="1" step="0.01"></label>
+    <label><input id="set-fx" type="checkbox" checked> Efectos (nieve, humo, nubes)</label>
+  </div>
+
+  <div id="help" class="panel hidden">
+    <div class="panel-head">Controles <button class="close" data-close="help">×</button></div>
+    <div class="keys">
+      <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / flechas: moverse hacia donde miras</div>
+      <div><kbd>Espacio</kbd> o <kbd>E</kbd>: subir · <kbd>Ctrl</kbd>, <kbd>C</kbd> o <kbd>Q</kbd>: bajar</div>
+      <div><kbd>Shift</kbd>: turbo ×4 · <kbd>Alt</kbd>: lento ×0,25</div>
+      <div><kbd>Rueda</kbd>: ajustar velocidad base</div>
+      <div><kbd>V</kbd>: vista general · <kbd>L</kbd>: lugares · <kbd>M</kbd>: minimapa · <kbd>N</kbd>: nombres</div>
+      <div>Clic en el minimapa: teletransporte</div>
+      <div>Sin colisiones: atraviesas montañas, edificios y agua.</div>
+    </div>
+  </div>
+
+  <!-- Controles táctiles -->
+  <div id="touch" class="touch-only">
+    <div id="joy"><div id="joy-knob"></div></div>
+    <div id="touch-vert">
+      <button id="t-up">▲</button>
+      <button id="t-down">▼</button>
+      <button id="t-boost">⚡</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

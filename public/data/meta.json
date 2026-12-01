@@ -1,0 +1,457 @@
+{
+ "width": 2000,
+ "depth": 1500,
+ "hw": 1000,
+ "hh": 750,
+ "hmin": -40.0,
+ "hmax": 160.0,
+ "sea": 0.0,
+ "regions": [
+  {
+   "id": 0,
+   "key": "ocean",
+   "name": "Océano Exterior"
+  },
+  {
+   "id": 1,
+   "key": "shallow",
+   "name": "Mar Interior"
+  },
+  {
+   "id": 2,
+   "key": "icelake",
+   "name": "Lago Glaciar"
+  },
+  {
+   "id": 3,
+   "key": "snowmtn",
+   "name": "Cordillera Helada"
+  },
+  {
+   "id": 4,
+   "key": "snowforest",
+   "name": "Bosque Nevado"
+  },
+  {
+   "id": 5,
+   "key": "tundra",
+   "name": "Tundra de los Mamuts"
+  },
+  {
+   "id": 6,
+   "key": "volcano",
+   "name": "Tierras Volcánicas"
+  },
+  {
+   "id": 7,
+   "key": "highlands",
+   "name": "Altiplano Rocoso"
+  },
+  {
+   "id": 8,
+   "key": "pines",
+   "name": "Bosque de Pinos"
+  },
+  {
+   "id": 9,
+   "key": "jungle",
+   "name": "Selva Profunda"
+  },
+  {
+   "id": 10,
+   "key": "swamp",
+   "name": "Pantano Sombrío"
+  },
+  {
+   "id": 11,
+   "key": "cherry",
+   "name": "Bosque de los Cerezos"
+  },
+  {
+   "id": 12,
+   "key": "meadow",
+   "name": "Praderas del Este"
+  },
+  {
+   "id": 13,
+   "key": "forest",
+   "name": "Bosque Frondoso"
+  },
+  {
+   "id": 14,
+   "key": "savanna",
+   "name": "Sabana Otoñal"
+  },
+  {
+   "id": 15,
+   "key": "canyon",
+   "name": "Cañón Rojo"
+  },
+  {
+   "id": 16,
+   "key": "deadlands",
+   "name": "Tierras Muertas"
+  },
+  {
+   "id": 17,
+   "key": "desert",
+   "name": "Gran Desierto"
+  },
+  {
+   "id": 18,
+   "key": "portal",
+   "name": "Islas del Portal"
+  }
+ ],
+ "portal": {
+  "x": 30.0,
+  "z": 32.0,
+  "r": 108
+ },
+ "volcanoes": [
+  {
+   "x": -552.0,
+   "z": -366.0,
+   "h": 50.98808670043945,
+   "crater": 13
+  },
+  {
+   "x": -440.0,
+   "z": -348.0,
+   "h": 44.609249114990234,
+   "crater": 11
+  },
+  {
+   "x": -358.0,
+   "z": -264.0,
+   "h": 47.62853240966797,
+   "crater": 19
+  },
+  {
+   "x": -288.0,
+   "z": -258.0,
+   "h": 50.226680755615234,
+   "crater": 0
+  },
+  {
+   "x": -502.0,
+   "z": -260.0,
+   "h": 32.98033142089844,
+   "crater": 9
+  },
+  {
+   "x": -592.0,
+   "z": -310.0,
+   "h": 38.397212982177734,
+   "crater": 0
+  },
+  {
+   "x": -410.0,
+   "z": -222.0,
+   "h": 30.590635299682617,
+   "crater": 0
+  },
+  {
+   "x": -258.0,
+   "z": -218.0,
+   "h": 31.53190040588379,
+   "crater": 0
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "iglu",
+   "type": "hutvillage",
+   "name": "Campamento del Lago",
+   "x": -364.0,
+   "z": -538.0,
+   "h": 1.3,
+   "groundH": 1.2999999523162842
+  },
+  {
+   "id": "cueva",
+   "type": "cave",
+   "name": "Cueva de Hielo",
+   "x": -185.0,
+   "z": -554.0,
+   "h": 28.00698184967041,
+   "groundH": 28.00698184967041
+  },
+  {
+   "id": "aldea_nieve",
+   "type": "snowcabins",
+   "name": "Aldea del Leñador",
+   "x": 100.0,
+   "z": -514.0,
+   "h": 10.150665473937988,
+   "groundH": 10.150665283203125
+  },
+  {
+   "id": "castillo",
+   "type": "castle",
+   "name": "Fortaleza Oscura",
+   "x": 610.0,
+   "z": -578.0,
+   "h": 32.87037200927735,
+   "groundH": 32.8703727722168
+  },
+  {
+   "id": "mamuts",
+   "type": "mammothpen",
+   "name": "Recinto de los Mamuts",
+   "x": 440.0,
+   "z": -340.0,
+   "h": 3.391090154647827,
+   "groundH": 3.391090154647827
+  },
+  {
+   "id": "aldea_pinos",
+   "type": "snowvillage",
+   "name": "Aldea de los Pinos",
+   "x": 116.0,
+   "z": -258.0,
+   "h": 4.117158603668213,
+   "groundH": 4.11715841293335
+  },
+  {
+   "id": "base",
+   "type": "techbase",
+   "name": "Base Tecnológica",
+   "x": -300.0,
+   "z": -330.0,
+   "h": 8.137770843505859,
+   "groundH": 8.137770652770996
+  },
+  {
+   "id": "fortin",
+   "type": "fortress",
+   "name": "Fortín del Altiplano",
+   "x": -745.0,
+   "z": -218.0,
+   "h": 13.144695472717284,
+   "groundH": 13.144695281982422
+  },
+  {
+   "id": "templo_selva",
+   "type": "junglepyramid",
+   "name": "Templo de la Selva",
+   "x": -580.0,
+   "z": -86.0,
+   "h": 20.4698917388916,
+   "groundH": 20.469892501831055
+  },
+  {
+   "id": "vortice",
+   "type": "vortex",
+   "name": "Remolino",
+   "x": -388.0,
+   "z": -150.0,
+   "h": 5.899728012084961,
+   "groundH": 5.899727821350098
+  },
+  {
+   "id": "aldea_roja",
+   "type": "redhuts",
+   "name": "Poblado Carmesí",
+   "x": -275.0,
+   "z": -150.0,
+   "h": 6.242383909225464,
+   "groundH": 6.24238395690918
+  },
+  {
+   "id": "meseta",
+   "type": "ruins",
+   "name": "Ruinas de la Meseta",
+   "x": -400.0,
+   "z": -70.0,
+   "h": 23.32280158996582,
+   "groundH": 23.32280158996582
+  },
+  {
+   "id": "pantano",
+   "type": "stilts",
+   "name": "Aldea del Pantano",
+   "x": -505.0,
+   "z": 170.0,
+   "h": 2.0629844665527344,
+   "groundH": 2.0629844665527344
+  },
+  {
+   "id": "granja",
+   "type": "farm",
+   "name": "Campos de Cultivo",
+   "x": -268.0,
+   "z": 200.0,
+   "h": 5.029905033111572,
+   "groundH": 5.029904842376709
+  },
+  {
+   "id": "carromato",
+   "type": "wagonhouse",
+   "name": "Carromato",
+   "x": -248.0,
+   "z": 138.0,
+   "h": 5.103609927149909,
+   "groundH": 5.103610038757324
+  },
+  {
+   "id": "rebano",
+   "type": "sheepcart",
+   "name": "Carreta del Pastor",
+   "x": -244.0,
+   "z": 246.0,
+   "h": 5.005051514199243,
+   "groundH": 5.005051612854004
+  },
+  {
+   "id": "choza",
+   "type": "savannahut",
+   "name": "Choza de la Sabana",
+   "x": -243.0,
+   "z": 420.0,
+   "h": 2.677423906326294,
+   "groundH": 2.6774239540100098
+  },
+  {
+   "id": "campamento",
+   "type": "canyoncamp",
+   "name": "Campamento del Cañón",
+   "x": 90.0,
+   "z": 342.0,
+   "h": 25.999999237060546,
+   "groundH": 26.0
+  },
+  {
+   "id": "oasis",
+   "type": "oasis",
+   "name": "Oasis del Templo",
+   "x": 130.0,
+   "z": 532.0,
+   "h": 1.8051077127456665,
+   "groundH": 1.8051077127456665
+  },
+  {
+   "id": "piramide",
+   "type": "pyramid",
+   "name": "Gran Pirámide",
+   "x": 462.0,
+   "z": 562.0,
+   "h": 3.430567216873169,
+   "groundH": 3.4305672645568848
+  },
+  {
+   "id": "mercado",
+   "type": "market",
+   "name": "Mercado de la Costa",
+   "x": -155.0,
+   "z": 638.0,
+   "h": 2.7777738094329836,
+   "groundH": 2.777773857116699
+  },
+  {
+   "id": "carretas",
+   "type": "carts",
+   "name": "Caravana",
+   "x": 37.0,
+   "z": 670.0,
+   "h": 2.0981819864060993,
+   "groundH": 2.098181962966919
+  },
+  {
+   "id": "templo_cerezo",
+   "type": "pagoda",
+   "name": "Templo de los Cerezos",
+   "x": 400.0,
+   "z": -108.0,
+   "h": 6.1763121604919435,
+   "groundH": 6.17631196975708
+  },
+  {
+   "id": "cascada",
+   "type": "waterfall",
+   "name": "Cascada Escondida",
+   "x": 712.0,
+   "z": 32.0,
+   "h": 4.291821002960205,
+   "groundH": 4.291821002960205
+  },
+  {
+   "id": "casita",
+   "type": "cottage",
+   "name": "Casa de la Pradera",
+   "x": 835.0,
+   "z": -20.0,
+   "h": 2.1658026695251467,
+   "groundH": 2.1658027172088623
+  },
+  {
+   "id": "faro",
+   "type": "lighthouse",
+   "name": "Faro",
+   "x": 718.0,
+   "z": 102.0,
+   "h": 3.3875784873962402,
+   "groundH": 3.3875784873962402
+  },
+  {
+   "id": "puerto_norte",
+   "type": "porttown",
+   "name": "Puerto Norte",
+   "x": 905.0,
+   "z": 85.0,
+   "h": 3.1993301630020143,
+   "groundH": 3.1993300914764404
+  },
+  {
+   "id": "puerto_sur",
+   "type": "porttown2",
+   "name": "Puerto Sur",
+   "x": 915.0,
+   "z": 240.0,
+   "h": 7.5890624046325685,
+   "groundH": 7.589062213897705
+  },
+  {
+   "id": "aldea_granja",
+   "type": "farmvillage",
+   "name": "Aldea de la Granja",
+   "x": 350.0,
+   "z": 250.0,
+   "h": 5.663667392730713,
+   "groundH": 5.66366720199585
+  },
+  {
+   "id": "aldea_bosque",
+   "type": "hamlet",
+   "name": "Aldehuela del Bosque",
+   "x": 710.0,
+   "z": 225.0,
+   "h": 6.51794548034668,
+   "groundH": 6.517945289611816
+  },
+  {
+   "id": "portal",
+   "type": "portal",
+   "name": "El Portal",
+   "x": 30.0,
+   "z": 32.0,
+   "h": 2.783787727355957,
+   "groundH": 2.783787727355957
+  }
+ ],
+ "treeTypes": [
+  "SNOWPINE",
+  "PINE",
+  "JUNGLE",
+  "PALM",
+  "OAK",
+  "CHERRY",
+  "ACACIA",
+  "POPLAR",
+  "DEAD",
+  "CACTUS",
+  "BUSH",
+  "SWAMPTREE",
+  "ROCK"
+ ]
+}
