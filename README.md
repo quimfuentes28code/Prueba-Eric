@@ -90,6 +90,18 @@ python3 tools/build_data.py
 
 Con `--preview carpeta` guarda imágenes de control (regiones, alturas y vista sombreada con los árboles).
 
+## Unreal Engine 5
+
+La carpeta `unreal/` contiene el paquete para llevar el mapa a Unreal Engine 5:
+- relieve en heightmap de 16 bits;
+- capas del terreno;
+- árboles y lugares en CSV;
+- cámara noclip y colocador de árboles en C++;
+- scripts de Python para el editor.
+
+Los pasos están en [`unreal/GUIA_IMPORTACION.md`](unreal/GUIA_IMPORTACION.md).
+Los datos se regeneran con `python3 tools/export_unreal.py`.
+
 ## Estructura
 
 ```
@@ -109,4 +121,5 @@ public/
   data/, assets/            Datos generados y texturas
   vendor/                   Three.js r170
 tools/                      Imagen original y scripts de generación
+unreal/                     Paquete de migración a Unreal Engine 5
 ```

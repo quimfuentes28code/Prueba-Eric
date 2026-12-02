@@ -1,0 +1,28 @@
+# Proyecto Unreal Engine 5: copiar a la raíz del proyecto con el nombre .gitignore
+# Carpetas que Unreal regenera (no se suben)
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+Build/
+.vs/
+.vscode/
+.idea/
+Platforms/
+
+# Archivos de Visual Studio / Rider generados
+*.sln
+*.suo
+*.opensdf
+*.sdf
+*.VC.db
+*.VC.opendb
+*.xcworkspace
+
+# Binarios compilados de plugins
+Plugins/**/Binaries/
+Plugins/**/Intermediate/
+
+# Sistema
+.DS_Store
+Thumbs.db

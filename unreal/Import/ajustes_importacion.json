@@ -1,0 +1,46 @@
+{
+  "descripcion": "Valores para Landscape > Import from File en Unreal Engine 5",
+  "metros_por_unidad": 4.0,
+  "exageracion_vertical": 1.0,
+  "heightmap": "heightmap_2017x1513.png",
+  "resolucion": [
+    2017,
+    1513
+  ],
+  "tamano_mapa_km": [
+    8.0,
+    6.0
+  ],
+  "section_size": "63x63 Quads",
+  "sections_per_component": "1x1 Section",
+  "number_of_components": [
+    32,
+    24
+  ],
+  "location_cm": [
+    -400000.0,
+    -300000.0,
+    17352.82
+  ],
+  "scale": [
+    396.8254,
+    396.8254,
+    124.1291
+  ],
+  "nivel_del_mar_z_cm": 0,
+  "altura_min_m": -138.0,
+  "altura_max_m": 485.1,
+  "capas": [
+    "Nieve",
+    "Hielo",
+    "Volcanico",
+    "Roca",
+    "Hierba",
+    "SueloBosque",
+    "HierbaSeca",
+    "Arena",
+    "RocaRoja",
+    "Barro",
+    "FondoMarino"
+  ]
+}
