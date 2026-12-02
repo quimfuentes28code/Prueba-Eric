@@ -100,6 +100,7 @@ La carpeta `unreal/` contiene el paquete para llevar el mapa a Unreal Engine 5:
 - scripts de Python para el editor.
 
 Los pasos están en [`unreal/GUIA_IMPORTACION.md`](unreal/GUIA_IMPORTACION.md).
+El proyecto de Unreal ya montado está en el repositorio [Prueba-Eric-Unreal](https://github.com/quimfuentes28code/Prueba-Eric-Unreal).
 Los datos se regeneran con `python3 tools/export_unreal.py`.
 
 ## Estructura
