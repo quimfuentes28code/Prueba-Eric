@@ -114,11 +114,16 @@ body.touch .desktop-only { display: none !important; }
 #touch-vert button.active { background: rgba(127, 212, 255, 0.4); }
 
 @media (max-width: 720px) {
-  #minimap { width: 180px; height: 135px; }
-  #toolbar { max-width: 60vw; }
+  #minimap { width: 160px; height: 120px; }
+  #toolbar { max-width: calc(100vw - 28px); }
   #toolbar button { padding: 6px 9px; font-size: 12px; }
-  #region-banner { top: auto; bottom: 170px; }
-  #stats { top: auto; bottom: 150px; }
-  #touch-vert { bottom: 175px; }
-  .panel { max-height: calc(100vh - 230px); }
+  #region-banner { top: 96px; font-size: 18px; }
+  #stats { top: 124px; font-size: 11px; }
+  #touch-vert { bottom: 160px; }
+  .panel { top: 96px; max-height: calc(100vh - 270px); }
+  .lbl { font-size: 11px; }
+  .lbl.region { font-size: 15px; }
+}
+@media (max-width: 420px) {
+  #stats { display: none; }
 }

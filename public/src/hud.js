@@ -15,11 +15,11 @@ const LM_VIEW = {
 
 const REGION_LABELS = [
   ['Lago Glaciar', 500, 160], ['Cordillera Helada', 1180, 90], ['Bosque Nevado', 1220, 245],
-  ['Tundra de los Mamuts', 1460, 430], ['Tierras Volcánicas', 520, 440], ['Altiplano Rocoso', 250, 590],
-  ['Bosque de Pinos', 960, 400], ['Selva Profunda', 280, 800], ['Pantano Sombrío', 470, 860],
+  ['Tundra de los Mamuts', 1490, 415], ['Tierras Volcánicas', 520, 440], ['Altiplano Rocoso', 250, 590],
+  ['Bosque de Pinos', 905, 445], ['Selva Profunda', 240, 730], ['Pantano Sombrío', 500, 905],
   ['Bosque de los Cerezos', 1560, 700], ['Praderas del Este', 1900, 620], ['Bosque Frondoso', 1560, 1030],
   ['Sabana Otoñal', 620, 1250], ['Cañón Rojo', 1060, 1010], ['Tierras Muertas', 1390, 1160],
-  ['Gran Desierto', 1250, 1400], ['Mar Interior', 870, 620],
+  ['Gran Desierto', 1250, 1400], ['Mar Interior', 860, 680],
 ];
 
 export class HUD {
