@@ -1,0 +1,9 @@
+{
+  // Configuración para desplegar en Cloudflare Workers (recursos estáticos).
+  // Si usas Cloudflare Pages en lugar de Workers, este archivo se ignora: basta con "Build output directory" = public.
+  "name": "prueba-eric",
+  "compatibility_date": "2025-11-01",
+  "assets": {
+    "directory": "./public"
+  }
+}
