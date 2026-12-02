@@ -2,23 +2,20 @@
 import * as THREE from 'three';
 import { world } from './world.js';
 
-export function createTerrain(renderer, { step = 1 } = {}) {
+// Geometría de un bloque de la rejilla [i0..i1] x [j0..j1] (índices del heightmap) con paso "step"
+function chunkGeometry(i0, i1, j0, j1, step, yOffset = 0) {
   const { hw, hh, heights, W, D } = world;
-  const nx = Math.floor((hw - 1) / step) + 1;
-  const nz = Math.floor((hh - 1) / step) + 1;
-  const pos = new Float32Array(nx * nz * 3);
-  const nor = new Float32Array(nx * nz * 3);
-  const uv = new Float32Array(nx * nz * 2);
   const H = (i, j) => heights[Math.min(hh - 1, Math.max(0, j)) * hw + Math.min(hw - 1, Math.max(0, i))];
-
+  const xs = [], zs = [];
+  for (let i = i0; i < i1; i += step) xs.push(i); xs.push(i1);
+  for (let j = j0; j < j1; j += step) zs.push(j); zs.push(j1);
+  const nx = xs.length, nz = zs.length;
+  const pos = new Float32Array(nx * nz * 3), nor = new Float32Array(nx * nz * 3), uv = new Float32Array(nx * nz * 2);
   let p = 0, t = 0;
-  for (let jz = 0; jz < nz; jz++) {
-    const j = jz * step;
-    for (let ix = 0; ix < nx; ix++) {
-      const i = ix * step;
+  for (const j of zs) {
+    for (const i of xs) {
       const x = 2 * i - W / 2, z = 2 * j - D / 2;
-      pos[p] = x; pos[p + 1] = H(i, j); pos[p + 2] = z;
-      // Normal por diferencias centrales (separación de 2 unidades por muestra)
+      pos[p] = x; pos[p + 1] = H(i, j) + yOffset; pos[p + 2] = z;
       const dx = (H(i + 1, j) - H(i - 1, j)) / 4;
       const dz = (H(i, j + 1) - H(i, j - 1)) / 4;
       const l = Math.hypot(dx, 1, dz);
@@ -43,7 +40,15 @@ export function createTerrain(renderer, { step = 1 } = {}) {
   geo.setIndex(new THREE.BufferAttribute(idx, 1));
   geo.computeBoundingSphere();
   geo.computeBoundingBox();
+  return geo;
+}
 
+const SHADOW_LAYER = 1;
+export { SHADOW_LAYER };
+
+export function createTerrain(renderer, { step = 1 } = {}) {
+  const { hw, hh } = world;
+  const CX = 5, CZ = 4;
   const maxAniso = renderer.capabilities.getMaxAnisotropy();
   world.mapTex.anisotropy = Math.min(16, maxAniso);
   world.mapTex.generateMipmaps = true;
@@ -93,17 +98,35 @@ float tn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
   totalEmissiveRadiance *= pulse * uLava;
 }`);
   };
-  const mesh = new THREE.Mesh(geo, mat);
-  mesh.receiveShadow = true;
-  mesh.castShadow = true;
-  mesh.name = 'terrain';
+  const group = new THREE.Group();
+  const meshes = [];
+  for (let cz = 0; cz < CZ; cz++) {
+    for (let cx = 0; cx < CX; cx++) {
+      const i0 = Math.round((cx / CX) * (hw - 1)), i1 = Math.round(((cx + 1) / CX) * (hw - 1));
+      const j0 = Math.round((cz / CZ) * (hh - 1)), j1 = Math.round(((cz + 1) / CZ) * (hh - 1));
+      const m = new THREE.Mesh(chunkGeometry(i0, i1, j0, j1, step), mat);
+      m.receiveShadow = true;
+      m.castShadow = false;
+      m.name = `terrain_${cx}_${cz}`;
+      group.add(m); meshes.push(m);
+    }
+  }
+  // Versión simplificada que solo se dibuja en el mapa de sombras (capa propia)
+  const shadowGeo = chunkGeometry(0, hw - 1, 0, hh - 1, 4, -0.8);
+  const shadowMesh = new THREE.Mesh(shadowGeo, new THREE.MeshBasicMaterial());
+  shadowMesh.castShadow = true;
+  shadowMesh.receiveShadow = false;
+  shadowMesh.layers.set(SHADOW_LAYER);
+  group.add(shadowMesh);
 
   // Fondo oceánico fuera del mapa para que no se vea el vacío bajo el agua
   const floorMat = new THREE.MeshBasicMaterial({ color: 0x0d2a30 });
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(40000, 40000), floorMat);
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = -36;
-  const group = new THREE.Group();
-  group.add(mesh, floor);
-  return { group, mesh, uniforms, material: mat };
+  group.add(floor);
+  return {
+    group, uniforms, material: mat,
+    dispose() { meshes.forEach((m) => m.geometry.dispose()); shadowGeo.dispose(); },
+  };
 }

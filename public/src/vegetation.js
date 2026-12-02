@@ -39,9 +39,10 @@ function jitter(geo, amt, seed = 1) {
 }
 const TRUNK = 0x6b4a2f, DARKTRUNK = 0x3d2a1c, WHITE = 0xffffff;
 
-function buildType(name) {
+function buildType(name, lod = 0) {
   const parts = [];
-  const ico = (r, d = 0) => new THREE.IcosahedronGeometry(r, d);
+  const ico = (r, d = 0) => new THREE.IcosahedronGeometry(r, lod ? 0 : d);
+  const segs = lod ? 5 : 7;
   switch (name) {
     case 'PINE':
     case 'SNOWPINE': {
@@ -50,8 +51,9 @@ function buildType(name) {
       const tiers = [[4.6, 6.5, 4.5], [3.7, 5.5, 8.0], [2.6, 4.8, 11.2], [1.5, 3.6, 14.0]];
       const leaf = snow ? 0xc8dccf : 0xffffff;
       tiers.forEach(([r, h, y], i) => {
-        parts.push(part(jitter(new THREE.ConeGeometry(r, h, 7), 0.25, 3 + i), leaf, 1, { y, ry: i * 0.7 }));
-        if (snow) parts.push(part(new THREE.ConeGeometry(r * 0.72, h * 0.42, 7), 0xf4f8fb, 0, { y: y + h * 0.3, ry: i * 0.7 }));
+        if (lod && i === 3) return;
+        parts.push(part(jitter(new THREE.ConeGeometry(r, h, segs), 0.25, 3 + i), leaf, 1, { y, ry: i * 0.7 }));
+        if (snow) parts.push(part(new THREE.ConeGeometry(r * 0.72, h * 0.42, segs), 0xf4f8fb, 0, { y: y + h * 0.3, ry: i * 0.7 }));
       });
       break;
     }
@@ -73,7 +75,7 @@ function buildType(name) {
       }
       for (let i = 0; i < 7; i++) {
         const a = (i / 7) * Math.PI * 2 + 0.3;
-        const leaf = new THREE.PlaneGeometry(1.7, 6.4, 1, 4);
+        const leaf = new THREE.PlaneGeometry(1.7, 6.4, 1, lod ? 2 : 4);
         leaf.translate(0, 3.2, 0);
         const pp = leaf.attributes.position;
         for (let k = 0; k < pp.count; k++) { const ly = pp.getY(k); pp.setZ(k, 0.07 * ly * ly); }
@@ -167,37 +169,47 @@ function tuneColor(r, g, b, type) {
     case 'CHERRY': s = Math.min(1, s * 1.2); l = Math.min(0.66, l * 1.12 + 0.03); break;
     case 'ROCK': l = Math.min(0.7, l * 1.15); break;
     case 'DEAD': l *= 0.9; break;
-    default: s = Math.min(1, s * 1.05); l = Math.min(0.55, l * 1.08 + 0.02);
+    case 'PINE': s = Math.min(1, s * 1.15 + 0.02); l = Math.min(0.42, l * 0.84); break;
+    default: s = Math.min(1, s * 1.1); l = Math.min(0.5, l * 0.98 + 0.01);
   }
   c.setHSL(hsl.h, s, l);
   return c;
 }
 
-export function createVegetation(fraction = 1) {
+const CHUNKS_X = 6, CHUNKS_Z = 5;
+export function createVegetation(fraction = 1, lodDist = 420) {
   const buf = world.treesBuf;
   const dv = new DataView(buf);
   const n = buf.byteLength / 20;
-  const byType = TYPES.map(() => []);
+  const cw = world.W / CHUNKS_X, cd = world.D / CHUNKS_Z;
+  // byType[tipo][bloque] = lista de offsets
+  const byType = TYPES.map(() => Array.from({ length: CHUNKS_X * CHUNKS_Z }, () => []));
   for (let i = 0; i < n; i++) {
     const o = i * 20;
     if (fraction < 1) {
       const hsh = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
       if (hsh > fraction) continue;
     }
-    const t = dv.getUint8(o + 12);
-    byType[t].push(o);
+    const x = dv.getFloat32(o, true), z = dv.getFloat32(o + 8, true);
+    const cx = Math.min(CHUNKS_X - 1, Math.max(0, Math.floor((x + world.W / 2) / cw)));
+    const cz = Math.min(CHUNKS_Z - 1, Math.max(0, Math.floor((z + world.D / 2) / cd)));
+    byType[dv.getUint8(o + 12)][cz * CHUNKS_X + cx].push(o);
   }
   const uniforms = { uTime: { value: 0 } };
   const group = new THREE.Group();
   group.name = 'vegetation';
   const meshes = [];
+  const geos = [];
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3();
   const up = new THREE.Vector3(0, 1, 0);
+  const col = new THREE.Color();
 
   TYPES.forEach((name, ti) => {
-    const list = byType[ti];
-    if (!list.length) return;
-    const geo = buildType(name);
+    const chunks = byType[ti];
+    if (!chunks.some((c) => c.length)) return;
+    const geoHi = buildType(name, 0);
+    const geoLo = buildType(name, 1);
+    geos.push(geoHi, geoLo);
     const mat = new THREE.MeshLambertMaterial({ vertexColors: true, side: name === 'PALM' ? THREE.DoubleSide : THREE.FrontSide });
     mat.onBeforeCompile = (sh) => {
       sh.uniforms.uTime = uniforms.uTime;
@@ -221,36 +233,52 @@ export function createVegetation(fraction = 1) {
             transformed.z += sw * 0.008 * hk * hk * 0.1;
           #endif`);
     };
-    const mesh = new THREE.InstancedMesh(geo, mat, list.length);
-    const col = new THREE.Color();
     const dead = name === 'DEAD';
-    list.forEach((o, i) => {
-      p.set(dv.getFloat32(o, true), dv.getFloat32(o + 4, true) - 0.25, dv.getFloat32(o + 8, true));
-      const sc = dv.getUint8(o + 16) / 50;
-      const rot = (dv.getUint8(o + 17) / 255) * Math.PI * 2;
-      q.setFromAxisAngle(up, rot);
-      const vs = name === 'ROCK' ? sc * 1.2 : sc * (0.9 + ((i * 7) % 5) * 0.05);
-      s.set(sc, vs, sc);
-      m4.compose(p, q, s);
-      mesh.setMatrixAt(i, m4);
-      const c = tuneColor(dv.getUint8(o + 13), dv.getUint8(o + 14), dv.getUint8(o + 15), name);
-      if (dead) c.lerp(new THREE.Color(0x4a3426), 0.5);
-      mesh.setColorAt(i, col.copy(c));
+    chunks.forEach((list, ci) => {
+      if (!list.length) return;
+      const mesh = new THREE.InstancedMesh(geoHi, mat, list.length);
+      list.forEach((o, i) => {
+        p.set(dv.getFloat32(o, true), dv.getFloat32(o + 4, true) - 0.25, dv.getFloat32(o + 8, true));
+        const sc = dv.getUint8(o + 16) / 50;
+        const rot = (dv.getUint8(o + 17) / 255) * Math.PI * 2;
+        q.setFromAxisAngle(up, rot);
+        const vs = name === 'ROCK' ? sc * 1.2 : sc * (0.9 + ((i * 7) % 5) * 0.05);
+        s.set(sc, vs, sc);
+        m4.compose(p, q, s);
+        mesh.setMatrixAt(i, m4);
+        const c = tuneColor(dv.getUint8(o + 13), dv.getUint8(o + 14), dv.getUint8(o + 15), name);
+        if (dead) c.lerp(new THREE.Color(0x4a3426), 0.5);
+        mesh.setColorAt(i, col.copy(c));
+      });
+      mesh.instanceMatrix.needsUpdate = true;
+      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      mesh.computeBoundingSphere();
+      mesh.computeBoundingBox();
+      mesh.userData = { geoHi, geoLo };
+      mesh.name = `veg_${name}_${ci}`;
+      group.add(mesh);
+      meshes.push(mesh);
     });
-    mesh.instanceMatrix.needsUpdate = true;
-    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    mesh.computeBoundingSphere();
-    mesh.name = 'veg_' + name;
-    group.add(mesh);
-    meshes.push(mesh);
   });
 
+  const box = new THREE.Box3();
+  let frame = 0;
   return {
     group,
-    update(t) { uniforms.uTime.value = t; },
-    dispose() { meshes.forEach((m) => { m.geometry.dispose(); m.material.dispose(); m.dispose(); }); },
+    update(t, camera) {
+      uniforms.uTime.value = t;
+      if (!camera || (frame++ % 10)) return;
+      // LOD por bloque: geometría simplificada para los bloques lejanos
+      for (const m of meshes) {
+        box.copy(m.boundingBox);
+        const d = box.distanceToPoint(camera.position);
+        const g = d > lodDist ? m.userData.geoLo : m.userData.geoHi;
+        if (m.geometry !== g) m.geometry = g;
+      }
+    },
+    dispose() { geos.forEach((g) => g.dispose()); meshes.forEach((m) => { m.material.dispose(); m.dispose(); }); },
     count: meshes.reduce((a, m) => a + m.count, 0),
   };
 }

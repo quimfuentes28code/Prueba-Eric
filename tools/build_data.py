@@ -307,7 +307,7 @@ VEG = {
     "forest": (6.8, 10, [("OAK", 1)], 1.05),
     "savanna": (10.0, 13, [("ACACIA", 0.55), ("POPLAR", 0.45)], 1.0),
     "deadlands": (13.0, 14, [("DEAD", 0.75), ("BUSH", 0.25)], 0.9),
-    "desert": (42.0, 0, [("CACTUS", 0.7), ("ROCK", 0.3)], 0.8),
+    "desert": (24.0, 0, [("CACTUS", 0.75), ("ROCK", 0.25)], 0.8),
     "canyon": (40.0, 0, [("ROCK", 1)], 1.0),
 }
 
@@ -363,6 +363,13 @@ def build_trees(img, reg, H):
         ok &= sl < (2.2 if key not in ("snowmtn", "highlands") else 1.4)
         if key == "snowmtn":
             ok &= hy < 52
+        if key in ("forest", "meadow", "jungle", "cherry", "pines"):
+            cc = col_s[iy, ix]
+            mx, mn = cc.max(-1), cc.min(-1)
+            sat = (mx - mn) / np.maximum(mx, 1)
+            ok &= (sat > 0.2) & (cc[:, 2] < cc[:, 1] + 6)
+            if key != "cherry":
+                ok &= cc[:, 1] > cc[:, 0] * 0.88
         px, py, hy, ix, iy = px[ok], py[ok], hy[ok], ix[ok], iy[ok]
         tnames = [t for t, _ in types]
         tw = np.array([w_ for _, w_ in types], float)

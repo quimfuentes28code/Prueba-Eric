@@ -23,9 +23,9 @@ const settings = (() => {
 })();
 
 const QUALITY = {
-  low: { pr: 1, shadows: false, shadowSize: 1024, shadowR: 260, trees: 0.45, step: 2, fx: 0.4 },
-  medium: { pr: Math.min(devicePixelRatio, 1.5), shadows: true, shadowSize: 2048, shadowR: 320, trees: 1, step: 1, fx: 0.8 },
-  high: { pr: Math.min(devicePixelRatio, 2), shadows: true, shadowSize: 4096, shadowR: 420, trees: 1, step: 1, fx: 1 },
+  low: { pr: 1, shadows: false, shadowSize: 1024, shadowR: 260, trees: 0.5, step: 2, fx: 0.4, lod: 220 },
+  medium: { pr: Math.min(devicePixelRatio, 1.5), shadows: true, shadowSize: 2048, shadowR: 320, trees: 1, step: 1, fx: 0.8, lod: 420 },
+  high: { pr: Math.min(devicePixelRatio, 2), shadows: true, shadowSize: 4096, shadowR: 420, trees: 1, step: 1, fx: 1, lod: 700 },
 };
 
 async function main() {
@@ -53,7 +53,7 @@ async function main() {
 
   $('loader-text').textContent = 'Plantando árboles…';
   await new Promise((r) => setTimeout(r, 0));
-  let veg = createVegetation(q.trees);
+  let veg = createVegetation(q.trees, q.lod);
   scene.add(veg.group);
 
   $('loader-text').textContent = 'Construyendo lugares…';
@@ -78,13 +78,13 @@ async function main() {
     sky.sun.shadow.mapSize.set(nq.shadowSize, nq.shadowSize);
     if (nq.step !== q.step) {
       scene.remove(terrain.group);
-      terrain.mesh.geometry.dispose();
+      terrain.dispose();
       terrain = createTerrain(renderer, { step: nq.step });
       scene.add(terrain.group);
     }
-    if (nq.trees !== q.trees) {
+    if (nq.trees !== q.trees || nq.lod !== q.lod) {
       scene.remove(veg.group); veg.dispose();
-      veg = createVegetation(nq.trees);
+      veg = createVegetation(nq.trees, nq.lod);
       scene.add(veg.group);
     }
     fx.setDensity(nq.fx);
@@ -122,6 +122,10 @@ async function main() {
   camera.position.set(60, 520, 980);
   controls.lookAt(new THREE.Vector3(0, 0, 80));
 
+  // Precompilar shaders para evitar tirones al empezar
+  $('loader-text').textContent = 'Preparando gráficos…';
+  try { await renderer.compileAsync(scene, camera); } catch { /* opcional */ }
+
   // Ventanas de inicio
   $('loader').classList.add('hidden');
   $('start').classList.remove('hidden');
@@ -156,7 +160,7 @@ async function main() {
     sky.update(camera, q.shadowR);
     terrain.uniforms.uTime.value = t;
     water.uniforms.uTime.value = t;
-    veg.update(t);
+    veg.update(t, camera);
     lms.update(t, dt, camera);
     fx.update(t, dt, camera);
     hud.update(dt);

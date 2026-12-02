@@ -5,9 +5,17 @@ import { world, heightAt, regionAt, regionName } from './world.js';
 const $ = (id) => document.getElementById(id);
 
 // Posiciones de las etiquetas de región (px de la imagen original)
+// Altura de etiqueta y distancia de llegada por tipo de lugar
+const LM_VIEW = {
+  castle: [120, 300], techbase: [75, 260], mammothpen: [40, 230], portal: [30, 330], porttown: [35, 200], porttown2: [35, 200],
+  farmvillage: [40, 230], oasis: [40, 230], pyramid: [55, 170], pagoda: [50, 190], lighthouse: [48, 110], junglepyramid: [45, 140],
+  snowvillage: [30, 170], market: [35, 160], stilts: [30, 180], farm: [25, 190], cave: [40, 150], hutvillage: [30, 140],
+  fortress: [40, 150], redhuts: [30, 160], canyoncamp: [30, 170], waterfall: [30, 130], vortex: [25, 110],
+};
+
 const REGION_LABELS = [
-  ['Lago Glaciar', 500, 160], ['Cordillera Helada', 1180, 90], ['Bosque Nevado', 1300, 250],
-  ['Tundra de los Mamuts', 1450, 290], ['Tierras Volcánicas', 520, 440], ['Altiplano Rocoso', 250, 590],
+  ['Lago Glaciar', 500, 160], ['Cordillera Helada', 1180, 90], ['Bosque Nevado', 1220, 245],
+  ['Tundra de los Mamuts', 1460, 430], ['Tierras Volcánicas', 520, 440], ['Altiplano Rocoso', 250, 590],
   ['Bosque de Pinos', 960, 400], ['Selva Profunda', 280, 800], ['Pantano Sombrío', 470, 860],
   ['Bosque de los Cerezos', 1560, 700], ['Praderas del Este', 1900, 620], ['Bosque Frondoso', 1560, 1030],
   ['Sabana Otoñal', 620, 1250], ['Cañón Rojo', 1060, 1010], ['Tierras Muertas', 1390, 1160],
@@ -88,8 +96,8 @@ export class HUD {
   }
 
   goTo(lm) {
-    const r = lm.view || 130;
-    const target = new THREE.Vector3(lm.x, lm.h + (lm.lookH || 10), lm.z);
+    const r = (LM_VIEW[lm.type] || [30, 130])[1];
+    const target = new THREE.Vector3(lm.x, Math.max(0, lm.h) + 10, lm.z);
     // Llegar desde el sur-sureste, ligeramente elevado
     const dir = new THREE.Vector3(0.35, 0, 1).normalize();
     const pos = target.clone().addScaledVector(dir, r);
@@ -131,7 +139,7 @@ export class HUD {
       const el = document.createElement('div');
       el.className = 'lbl'; el.textContent = lm.name;
       root.appendChild(el);
-      this.labels.push({ el, pos: new THREE.Vector3(lm.x, lm.h + (lm.labelH || 30), lm.z), kind: 'lm' });
+      this.labels.push({ el, pos: new THREE.Vector3(lm.x, Math.max(0, lm.h) + (LM_VIEW[lm.type] || [30])[0], lm.z), kind: 'lm' });
     }
     for (const [name, px, py] of REGION_LABELS) {
       const el = document.createElement('div');

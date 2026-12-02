@@ -69,6 +69,7 @@ export function createSky(scene, renderer) {
   sc.left = -300; sc.right = 300; sc.top = 300; sc.bottom = -300; sc.near = 10; sc.far = 2400;
   sun.shadow.bias = -0.0006;
   sun.shadow.normalBias = 0.6;
+  sc.layers.enable(1); // capa del terreno simplificado para sombras
   scene.add(sun, sun.target);
 
   scene.fog = new THREE.FogExp2(0xc8deec, 0.00016);

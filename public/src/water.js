@@ -66,11 +66,14 @@ export function createWater() {
       float h21(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
       float vn(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f*f*(3.0-2.0*f);
         return mix(mix(h21(i), h21(i+vec2(1,0)), u.x), mix(h21(i+vec2(0,1)), h21(i+vec2(1,1)), u.x), u.y); }
+      float gDist = 0.0;
       float waves(vec2 p) {
         float t = uTime;
+        float k2 = 1.0 - smoothstep(150.0, 600.0, gDist);
+        float k3 = 1.0 - smoothstep(60.0, 260.0, gDist);
         return vn(p * 0.09 + vec2(t * 0.05, t * 0.03)) * 0.5
-             + vn(p * 0.23 - vec2(t * 0.07, -t * 0.05)) * 0.3
-             + vn(p * 0.61 + vec2(-t * 0.11, t * 0.09)) * 0.2;
+             + vn(p * 0.23 - vec2(t * 0.07, -t * 0.05)) * 0.3 * k2
+             + vn(p * 0.61 + vec2(-t * 0.11, t * 0.09)) * 0.2 * k3;
       }
 
       void main() {
@@ -81,13 +84,14 @@ export function createWater() {
         float swamp = dt.b;
         if (dt.g > 0.5 && depth < 0.001) discard;
 
-        float e = 0.6;
+        gDist = length(cameraPosition - vWPos);
+        float e = 0.6 + gDist * 0.004;
         float w0 = waves(vWPos.xz);
         float wx = waves(vWPos.xz + vec2(e, 0.0));
         float wz = waves(vWPos.xz + vec2(0.0, e));
         vec3 N = normalize(vec3((w0 - wx) * 2.2, 1.0, (w0 - wz) * 2.2));
         float camDist = length(cameraPosition - vWPos);
-        N = normalize(mix(N, vec3(0.0, 1.0, 0.0), smoothstep(250.0, 1400.0, camDist) * 0.85));
+        N = normalize(mix(N, vec3(0.0, 1.0, 0.0), smoothstep(200.0, 1200.0, camDist) * 0.9));
 
         vec3 V = normalize(cameraPosition - vWPos);
         float fres = 0.04 + 0.96 * pow(1.0 - max(dot(N, V), 0.0), 5.0);
